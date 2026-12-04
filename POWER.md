@@ -85,7 +85,20 @@ Configure these variables in your environment or `.env` file before running work
 | Variable | Description | Where to Find |
 |----------|-------------|---------------|
 | `VONAGE_APPLICATION_ID` | UUID of your Vonage Application | [Vonage Dashboard → Applications](https://dashboard.nexmo.com/applications) |
-| `VONAGE_PRIVATE_KEY64` | Base64-encoded RSA private key for JWT authentication | Downloaded when creating an application — encode with [this tool](https://mylight.work/private-key-to-environment-variable) |
+| `VONAGE_PRIVATE_KEY64` | Base64-encoded RSA private key for JWT authentication | Downloaded when creating an application. Encode it locally, see [Encoding the private key](#encoding-the-private-key) |
+
+### Encoding the private key
+
+Encode the key on your own machine. Don't paste it into a website. Each command prints the key as a single line, which is the value for `VONAGE_PRIVATE_KEY64`.
+
+| Platform | Command |
+|----------|---------|
+| macOS | `base64 -i private.key` |
+| Linux | `base64 -w 0 private.key` |
+| Windows (PowerShell) | `[Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path .\private.key)))` |
+| WSL | `base64 -w 0 private.key` (files downloaded in Windows are under `/mnt/c/Users/<your-username>/`) |
+
+To copy the output to the clipboard, pipe it to `pbcopy` on macOS, `Set-Clipboard` in PowerShell, or `clip.exe` in WSL.
 
 ### Channel-Specific Variables (optional, required for specific channels)
 
@@ -154,7 +167,6 @@ Ask: *"Show me a Node.js example for sending an SMS"* or *"What is an NCCO?"*
 - [Vonage Dashboard](https://dashboard.nexmo.com/)
 - [API Reference](https://developer.vonage.com/api)
 - [Vonage API Status](https://vonageapi.statuspage.io/)
-- [Private Key Encoder](https://mylight.work/private-key-to-environment-variable)
 
 ## License and support
 

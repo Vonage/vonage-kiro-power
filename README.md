@@ -83,7 +83,20 @@ Set the following environment variables in your shell, a `.env` file, or directl
 | Variable | Description | Where to find |
 |---|---|---|
 | `VONAGE_APPLICATION_ID` | UUID of your Vonage Application | [Dashboard → Applications](https://dashboard.nexmo.com/applications) |
-| `VONAGE_PRIVATE_KEY64` | Base64-encoded RSA private key | Downloaded when creating an application; encode with `base64 -i private.key` (macOS) or `base64 -w 0 private.key` (Linux) |
+| `VONAGE_PRIVATE_KEY64` | Base64-encoded RSA private key | Downloaded when creating an application. Encode it locally, see [Encoding the private key](#encoding-the-private-key) |
+
+### Encoding the private key
+
+Encode the key on your own machine. Don't paste it into a website. Each command prints the key as a single line, which is the value for `VONAGE_PRIVATE_KEY64`.
+
+| Platform | Command |
+|---|---|
+| macOS | `base64 -i private.key` |
+| Linux | `base64 -w 0 private.key` |
+| Windows (PowerShell) | `[Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path .\private.key)))` |
+| WSL | `base64 -w 0 private.key` (files downloaded in Windows are under `/mnt/c/Users/<your-username>/`) |
+
+To copy the output to the clipboard, pipe it to `pbcopy` on macOS, `Set-Clipboard` in PowerShell, or `clip.exe` in WSL.
 
 ### Optional, channel-specific
 

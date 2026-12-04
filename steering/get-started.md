@@ -64,9 +64,9 @@ On success:
 >
 > **Next steps — save these values to your environment:**
 > 1. Set `VONAGE_APPLICATION_ID` to: `<returned application ID>`
-> 2. Your private key was returned. Base64-encode it and save it as `VONAGE_PRIVATE_KEY64`.
->    - Use this tool to encode it: [https://mylight.work/private-key-to-environment-variable](https://mylight.work/private-key-to-environment-variable)
->    - Or run: `base64 -w 0 private.key` (Linux) / `base64 -i private.key` (macOS)
+> 2. Your private key was returned. Save it to a file named `private.key`, then Base64-encode it locally and save the output as `VONAGE_PRIVATE_KEY64`.
+
+After this message, show the encoding commands from the [Private Key Encoding Reference](#private-key-encoding-reference) for the developer's operating system.
 
 On failure:
 - Invalid name (name is empty or exceeds 200 characters):
@@ -103,7 +103,9 @@ Before proceeding to number operations, validate the application-level credentia
   > ❌ `VONAGE_APPLICATION_ID` is not set. This is the UUID of your Vonage Application. Find it at [Vonage Dashboard → Applications](https://dashboard.nexmo.com/applications) or set it to the ID from the application you just created.
 
 - If `VONAGE_PRIVATE_KEY64` is missing or empty:
-  > ❌ `VONAGE_PRIVATE_KEY64` is not set. This is the base64-encoded RSA private key for your application. Encode your private key using [this tool](https://mylight.work/private-key-to-environment-variable).
+  > ❌ `VONAGE_PRIVATE_KEY64` is not set. This is the base64-encoded RSA private key for your application. Encode your private key file locally using the commands below.
+
+  Then show the encoding commands from the [Private Key Encoding Reference](#private-key-encoding-reference).
 
 ### 3.2 Validate Base64 Encoding
 
@@ -112,7 +114,9 @@ If `VONAGE_PRIVATE_KEY64` is set, decode it and check:
 - The decoded content contains `-----BEGIN PRIVATE KEY-----` or `-----BEGIN RSA PRIVATE KEY-----`
 
 If it fails this check:
-> ❌ `VONAGE_PRIVATE_KEY64` does not appear to be a valid base64-encoded private key. The decoded content should begin with `-----BEGIN PRIVATE KEY-----` or `-----BEGIN RSA PRIVATE KEY-----`. Re-encode your private key using [this tool](https://mylight.work/private-key-to-environment-variable).
+> ❌ `VONAGE_PRIVATE_KEY64` does not appear to be a valid base64-encoded private key. The decoded content should begin with `-----BEGIN PRIVATE KEY-----` or `-----BEGIN RSA PRIVATE KEY-----`. Re-encode your private key file locally using the commands below.
+
+Then show the encoding commands from the [Private Key Encoding Reference](#private-key-encoding-reference).
 
 When all checks pass:
 > ✅ Application credentials look valid. Proceeding.
@@ -242,6 +246,46 @@ Call `get-balance` and display the result, then:
 
 ### Unknown Error
 > ❌ An unexpected error occurred (HTTP [status code]): [error message]. See the relevant [Vonage API documentation](https://developer.vonage.com/api) for more information.
+
+---
+
+## Private Key Encoding Reference
+
+Use this section whenever the developer needs to Base64-encode their private key. Never send the developer to a website to encode the key, and never ask them to paste the private key into the chat. The key must stay on their machine.
+
+If you know the developer's operating system, show only that section. Otherwise, ask which one they use, or show all four. Each command prints the encoded key as a single line with no line breaks. Replace `private.key` with the path to the key file if it is somewhere else.
+
+> **macOS** (Terminal):
+>
+> ```bash
+> base64 -i private.key
+> ```
+>
+> To copy the result straight to the clipboard: `base64 -i private.key | pbcopy`
+>
+> **Linux**:
+>
+> ```bash
+> base64 -w 0 private.key
+> ```
+>
+> **Windows** (PowerShell):
+>
+> ```powershell
+> [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path .\private.key)))
+> ```
+>
+> To copy the result straight to the clipboard, add `| Set-Clipboard` to the end of the command.
+>
+> **WSL**:
+>
+> ```bash
+> base64 -w 0 private.key
+> ```
+>
+> If the key was downloaded in Windows, it is under `/mnt/c/`, for example `base64 -w 0 /mnt/c/Users/<your-username>/Downloads/private.key`. To copy the result to the Windows clipboard, add `| clip.exe` to the end of the command.
+>
+> Set the output as the value of `VONAGE_PRIVATE_KEY64` in your `.env` file or shell environment, then restart Kiro.
 
 ---
 
