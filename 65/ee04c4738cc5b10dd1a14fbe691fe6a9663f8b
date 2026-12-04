@@ -1,0 +1,23 @@
+README.md
+  s_626c9aa54a418e::t_a71db6cbbff5b3 86-99
+POWER.md
+  s_626c9aa54a418e::t_09ac4d6abff382 88-101
+steering/get-started.md
+  s_626c9aa54a418e::t_87e4a3f9294b51 67-69,106-108,117-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "65ee04c4738cc5b10dd1a14fbe691fe6a9663f8b",
+  "prompts": {},
+  "sessions": {
+    "s_626c9aa54a418e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_5a2d4f4f-ff47-4056-92db-63f511211740",
+        "model": "auto"
+      },
+      "human_author": "Chris Tankersley <chris@ctankersley.com>"
+    }
+  }
+}
